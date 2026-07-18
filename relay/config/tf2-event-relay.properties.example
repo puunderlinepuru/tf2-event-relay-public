@@ -1,0 +1,55 @@
+# Named JSONL log sources. Identifiers may contain letters, digits, underscores, and hyphens.
+log.sources=server1,server2
+
+# Local or absolute paths to JSONL files written by SourceMod plugin instances.
+log.server1.file=/tf2_server_1/tf/addons/sourcemod/logs/tf2_event_log.jsonl
+log.server2.file=/tf2_server_2/tf/addons/sourcemod/logs/tf2_event_log.jsonl
+
+# Relay-owned state. Each source has an independent offset that is updated only after
+# RabbitMQ confirms publication of that source's record.
+state.file=./tf2-event-relay.state
+
+# If there is no usable state, catch up only recent complete records instead of the whole file.
+startup.recentEntryScanLimit=10
+startup.catchUpRecentEntriesOnFirstRun=true
+
+relay.pollIntervalMs=1000
+relay.reconnectDelayMs=5000
+relay.queueCapacity=1000
+
+# Optional named RabbitMQ-to-SourceMod command targets. An empty or omitted
+# command.targets disables command relaying. Recipient identifiers use 1-128
+# ASCII letters, digits, underscores, or hyphens. Each file must match the
+# command_file_path in that target server's plugin configuration.
+command.targets=server1,server2
+command.server1.file=/tf2_server_1/tf/addons/sourcemod/data/tf2_relay_commands.dat
+command.server2.file=/tf2_server_2/tf/addons/sourcemod/data/tf2_relay_commands.dat
+command.fileMaxBytes=1048576
+command.maxLineBytes=1024
+command.maxTtlSeconds=300
+
+rabbitmq.host=localhost
+rabbitmq.port=5672
+rabbitmq.username=guest
+rabbitmq.password=guest
+rabbitmq.virtualHost=/
+
+# For simple testing this declares a durable topic exchange, queue, and binding.
+rabbitmq.declareTopology=true
+rabbitmq.exchange=tf2.events
+rabbitmq.exchangeType=topic
+rabbitmq.exchangeDurable=true
+rabbitmq.queue=tf2.events
+rabbitmq.queueDurable=true
+rabbitmq.routingKey=tf2.events
+rabbitmq.publishConfirmTimeoutMs=5000
+
+# Commands use one shared queue, routing key, channel, and consumer. The Relay
+# dispatches each JSON message according to its recipient field.
+rabbitmq.command.declareTopology=true
+rabbitmq.command.exchange=tf2.commands
+rabbitmq.command.exchangeType=topic
+rabbitmq.command.exchangeDurable=true
+rabbitmq.command.queue=tf2.commands
+rabbitmq.command.queueDurable=true
+rabbitmq.command.routingKey=tf2.commands

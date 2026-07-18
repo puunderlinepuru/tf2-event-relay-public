@@ -1,0 +1,16 @@
+[Unit]
+Description=TF2 Event Relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tf2relay
+Group=tf2relay
+WorkingDirectory=/opt/tf2-event-relay
+ExecStart=/usr/bin/java -jar /opt/tf2-event-relay/tf2-event-relay.jar /etc/tf2-event-relay/tf2-event-relay.properties
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

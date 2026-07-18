@@ -1,0 +1,7 @@
+target/
+.idea/
+*.class
+*.log
+*.state
+*-sent.jsonl
+config/tf2-event-relay.properties
