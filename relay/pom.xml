@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.hermeticsealing</groupId>
-    <artifactId>tf2-event-relay</artifactId>
+    <groupId>com.pupuru</groupId>
+    <artifactId>tf2-event-relay-public</artifactId>
     <version>0.4.0</version>
     <name>TF2 Event Relay</name>
 
@@ -53,7 +53,7 @@
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>com.hermeticsealing.tf2relay.Tf2EventRelay</mainClass>
+                                    <mainClass>com.pupuru.tf2relay.Tf2EventRelay</mainClass>
                                 </transformer>
                             </transformers>
                         </configuration>

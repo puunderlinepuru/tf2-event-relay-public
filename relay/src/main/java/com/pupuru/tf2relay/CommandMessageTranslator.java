@@ -1,4 +1,4 @@
-package com.hermeticsealing.tf2relay;
+package com.pupuru.tf2relay;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

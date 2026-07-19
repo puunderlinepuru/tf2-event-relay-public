@@ -1,6 +1,6 @@
-package com.hermeticsealing.tf2relay;
+package com.pupuru.tf2relay;
 
-import com.hermeticsealing.tf2relay.CommandMessageTranslator.InvalidCommandException;
+import com.pupuru.tf2relay.CommandMessageTranslator.InvalidCommandException;
 import com.rabbitmq.client.Channel;
 import com.rabbitmq.client.Connection;
 import com.rabbitmq.client.ConnectionFactory;
